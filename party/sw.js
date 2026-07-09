@@ -1,5 +1,5 @@
 /* Blyp Party — service worker: cache-first so the party never depends on wifi */
-const CACHE = "blyp-party-v1";
+const CACHE = "blyp-party-v2";
 const ASSETS = [
   "./",
   "./index.html",

@@ -20,6 +20,15 @@ Live at `/party/` on the site — no install, no account, no paywall.
 | 🃏 Higher or Lower | Guess wrong = drink, 3 right = give out |
 | 📖 Classics Rulebook | Beer Pong, Flip Cup, Rage Cage, Ride the Bus, Quarters, Power Hour, Buffalo, Cheers to the Governor, Medusa, Thumper |
 
+### 🌶️ Spice Zone (grown-ups only)
+
+| Game | Style |
+|---|---|
+| 🔞 After Dark | Flirty dares & bold questions with your friends' names — consent-first, every card swappable for sips |
+| 🔥 Hot Seat | Each player takes 5 rapid-fire spicy questions, then the seat rotates |
+| 💋 Kiss, Marry, Ghost | Celebrity trios — and with 4+ players, sometimes your friends |
+| ❤️‍🔥 Date Night | Couples & duos quiz: answer together, mismatch = drink |
+
 ## Features
 
 - **Add friends locally** — players live on the phone, get emoji avatars, and are remembered

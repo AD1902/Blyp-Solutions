@@ -242,6 +242,72 @@ const GAMES = {
       };
     }
   },
+  afterdark: {
+    title: "🔞 After Dark",
+    needsPlayers: 2,
+    build() { return shuffle(DECKS.afterdark).map((t) => ({ t })); },
+    render(card) {
+      return {
+        kicker: "After Dark 🔞",
+        text: fillNames(card.t),
+        sub: "Consent first — anyone can swap any card for 3 sips, no questions asked. 😏"
+      };
+    }
+  },
+  hotseat: {
+    title: "🔥 Hot Seat",
+    needsPlayers: 2,
+    build() { return shuffle(DECKS.hotseat).map((t) => ({ t })); },
+    render(card, i) {
+      const seat = players[Math.floor(i / 5) % players.length].name;
+      const q = (i % 5) + 1;
+      return {
+        kicker: `🔥 ${seat} is in the Hot Seat — question ${q}/5`,
+        text: card.t,
+        sub: "Answer honestly or drink 2. After 5 questions, the seat moves to the next player."
+      };
+    }
+  },
+  kmg: {
+    title: "💋 Kiss, Marry, Ghost",
+    build() {
+      const cards = [];
+      for (let k = 0; k < 30; k++) {
+        const chooser = players.length ? players[k % players.length].name : null;
+        let pool;
+        if (players.length >= 4 && Math.random() < 0.35) {
+          pool = shuffle(players.map((p) => p.name).filter((n) => n !== chooser));
+        } else {
+          pool = shuffle(DECKS.celebs);
+        }
+        cards.push({ names: pool.slice(0, 3) });
+      }
+      return cards;
+    },
+    render(card, i) {
+      const chooser = players.length ? players[i % players.length].name : "Current player";
+      return {
+        kicker: `💋 ${chooser} — kiss, marry, ghost:`,
+        html: `<div class="wyr-opts">
+                 <div class="wyr-opt a">${esc(card.names[0])}</div>
+                 <div class="wyr-opt b">${esc(card.names[1])}</div>
+                 <div class="wyr-opt a">${esc(card.names[2])}</div>
+               </div>`,
+        sub: "Assign one each: kiss 💋, marry 💍, ghost 👻 — and defend your choices. Refuse = 3 sips."
+      };
+    }
+  },
+  datenight: {
+    title: "❤️‍🔥 Date Night",
+    build() { return shuffle(DECKS.datenight).map((t) => ({ t })); },
+    render(card) {
+      return {
+        kicker: "❤️‍🔥 Date Night — couples & duos",
+        text: card.t,
+        sub: "Play in pairs: partners, best friends, or two players who think they know each other."
+      };
+    }
+  },
   tod: {
     title: "🎭 Truth or Dare",
     levels: ["chill", "spicy"],

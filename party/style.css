@@ -96,6 +96,13 @@ body{
   padding:4px 8px;border-radius:999px;background:rgba(255,209,102,.18);color:var(--gold);
   border:1px solid rgba(255,209,102,.4);
 }
+.game-tile.spice{
+  background:linear-gradient(160deg,#33102b,#241546);
+  border-color:rgba(255,77,141,.35);
+}
+.game-tile .tag.hot{
+  background:rgba(255,77,141,.2);color:var(--pink);border-color:rgba(255,77,141,.5);
+}
 .game-tile.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px}
 .game-tile.wide .g-icon{font-size:40px}
 .game-tile.wide div{flex:1}
