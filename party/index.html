@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="description" content="Blyp Party — the ultimate free drinking games app. King's Cup, Never Have I Ever, Truth or Dare, Paranoia, Word Bomb and more. Add friends, invite the crew, play offline." />
+  <meta name="theme-color" content="#0a0714" />
+  <title>Blyp Party 🍻 Drinking Games</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta property="og:title" content="Blyp Party 🍻 Drinking Games" />
+  <meta property="og:description" content="The ultimate party companion: 11 drinking games in one free app. Add your friends and let chaos begin." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= AGE GATE ================= -->
+<div class="modal" id="ageGate">
+  <div class="modal-card">
+    <div class="logo">🍻</div>
+    <h2>Blyp Party</h2>
+    <p>This app contains drinking game content and is intended for people of <b>legal drinking age</b> in their country.</p>
+    <p style="margin-top:8px">Drink responsibly. Never drink and drive. You can always play with water, soda or juice — the fun is the game, not the alcohol.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-block" id="ageYes">I'm of legal age — let's party 🎉</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost btn-block" href="https://www.google.com/search?q=mocktail+recipes">I'm not — show me mocktails</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HOME ================= -->
+<section class="screen active" id="screen-home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo">🍻</div>
+      <h1>Blyp Party</h1>
+      <p>11 drinking games. One phone. Zero boring nights.</p>
+    </div>
+
+    <div class="party-pill" id="partyPill">
+      <span class="faces" id="partyFaces">👥</span>
+      <div class="txt">
+        <b id="partyTitle">Set up your party</b>
+        <span id="partySub">Add friends & invite the crew</span>
+      </div>
+      <span class="chev">›</span>
+    </div>
+
+    <div class="section-title">Games</div>
+    <div class="games-grid" id="gamesGrid">
+      <div class="game-tile wide" data-game="party">
+        <span class="g-icon">🎉</span>
+        <div>
+          <h3>Party Mode</h3>
+          <p>Personalized prompts with your friends' names. Rules, duels & chaos — our take on Picolo.</p>
+        </div>
+        <span class="tag">FAN FAVORITE</span>
+      </div>
+      <div class="game-tile" data-game="kings">
+        <span class="g-icon">👑</span><h3>King's Cup</h3><p>The classic card game, no deck needed.</p>
+      </div>
+      <div class="game-tile" data-game="nhie">
+        <span class="g-icon">🙊</span><h3>Never Have I Ever</h3><p>Find out who's the real menace.</p>
+      </div>
+      <div class="game-tile" data-game="mlt">
+        <span class="g-icon">👉</span><h3>Most Likely To</h3><p>Point on 3. Most votes drinks.</p>
+      </div>
+      <div class="game-tile" data-game="tod">
+        <span class="g-icon">🎭</span><h3>Truth or Dare</h3><p>Answer honestly or pay in sips.</p>
+      </div>
+      <div class="game-tile" data-game="paranoia">
+        <span class="g-icon">🤫</span><h3>Paranoia</h3><p>Whisper the question. Drink to hear it.</p>
+      </div>
+      <div class="game-tile" data-game="wyr">
+        <span class="g-icon">⚖️</span><h3>Would You Rather</h3><p>Vote with hands. Minority drinks.</p>
+      </div>
+      <div class="game-tile" data-game="wheel">
+        <span class="g-icon">🎡</span><h3>Wheel of Fate</h3><p>Spin it. Accept your destiny.</p>
+      </div>
+      <div class="game-tile" data-game="bottle">
+        <span class="g-icon">🍾</span><h3>Spin the Bottle</h3><p>The bottle picks its victim.</p>
+      </div>
+      <div class="game-tile" data-game="bomb">
+        <span class="g-icon">💣</span><h3>Word Bomb</h3><p>Name things fast, pass the phone… BOOM.</p>
+      </div>
+      <div class="game-tile" data-game="hl">
+        <span class="g-icon">🃏</span><h3>Higher or Lower</h3><p>Guess wrong, drink. 3 right, give out.</p>
+      </div>
+      <div class="game-tile" data-game="classics">
+        <span class="g-icon">📖</span><h3>Classics Rulebook</h3><p>Beer Pong, Flip Cup, Rage Cage & more.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Please drink responsibly 💧 Anyone can skip any card — house rule.<br/>
+      <a href="#" id="safetyLink">Safety tips</a> · Works offline · Add to home screen 📲<br/>
+      Made with 🍻 by <a href="../index.html">Blyp Solutions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAYERS ================= -->
+<section class="screen" id="screen-players">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Back</button>
+    <h2>Your party</h2>
+    <span class="meta" id="playerCount"></span>
+  </div>
+  <div class="wrap">
+    <div class="add-row">
+      <input id="playerInput" type="text" maxlength="18" placeholder="Friend's name…" autocomplete="off" enterkeyhint="done" />
+      <button class="btn btn-primary" id="addPlayerBtn">Add</button>
+    </div>
+    <div class="hint" id="savedHint" style="display:none">Quick add — friends from past parties:</div>
+    <div class="chips" id="savedChips"></div>
+    <div class="player-list" id="playerList"></div>
+    <p class="hint" id="emptyHint">Add at least 2 friends to unlock personalized games. Everyone plays on this phone — pass it around! The ➕/➖ track sips so you know who to cut off. 😄</p>
+
+    <div class="invite-box">
+      <h3>📨 Invite friends</h3>
+      <p>Send an invite link — when they open it, your party (players included) loads on their phone, ready to play.</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" id="shareBtn">📤 Share</button>
+        <button class="btn btn-ghost btn-sm" id="whatsBtn">💬 WhatsApp</button>
+        <button class="btn btn-ghost btn-sm" id="copyBtn">🔗 Copy link</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERIC CARD GAME ================= -->
+<section class="screen" id="screen-game">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2 id="gameTitle">Game</h2>
+    <span class="meta" id="gameMeta"></span>
+  </div>
+  <div class="game-stage" id="gameStage"></div>
+</section>
+
+<!-- ================= KING'S CUP ================= -->
+<section class="screen" id="screen-kings">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2>👑 King's Cup</h2>
+    <span class="meta" id="kingsMeta"></span>
+  </div>
+  <div class="kings-stage">
+    <div class="kings-info">
+      <span>Kings drawn: <b id="kingsCount">0</b>/4</span>
+      <span>Cards left: <b id="cardsLeft">52</b></span>
+    </div>
+    <div id="kingsCardArea"></div>
+    <div class="kings-rule" id="kingsRule">
+      <p>Put a big cup in the middle of the table — that's the King's Cup. Tap the deck to draw. Whoever draws does what the card says. The 4th King drinks the cup. 💀</p>
+    </div>
+    <div class="btn-row" style="width:100%;max-width:420px">
+      <button class="btn btn-primary btn-block" id="drawBtn">Draw a card</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHEEL ================= -->
+<section class="screen" id="screen-wheel">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2>🎡 Wheel of Fate</h2>
+    <span class="meta" id="wheelTurn"></span>
+  </div>
+  <div class="wheel-stage">
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">🔻</div>
+      <canvas id="wheelCanvas" width="600" height="600"></canvas>
+    </div>
+    <div class="wheel-result" id="wheelResult">Take turns spinning. The wheel is always right.</div>
+    <button class="btn btn-primary btn-block" id="spinBtn" style="max-width:420px">SPIN 🎰</button>
+    <p class="hint" style="text-align:center">*A “shot” can always be sips of whatever you're drinking. Your night, your rules.</p>
+  </div>
+</section>
+
+<!-- ================= BOTTLE ================= -->
+<section class="screen" id="screen-bottle">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2>🍾 Spin the Bottle</h2>
+  </div>
+  <div class="bottle-stage">
+    <div class="bottle-circle" id="bottleCircle">
+      <div id="bottle">🍾</div>
+    </div>
+    <div class="wheel-result" id="bottleResult">Who will it be…?</div>
+    <button class="btn btn-primary btn-block" id="bottleBtn" style="max-width:420px">SPIN THE BOTTLE</button>
+    <p class="hint" style="text-align:center">The chosen one picks: truth, dare, or 3 sips. Group decides the challenge.</p>
+  </div>
+</section>
+
+<!-- ================= BOMB ================= -->
+<section class="screen" id="screen-bomb">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2>💣 Word Bomb</h2>
+  </div>
+  <div class="bomb-stage">
+    <div class="bomb-emoji" id="bombEmoji">💣</div>
+    <div class="bomb-cat" id="bombCat">Ready?</div>
+    <p class="hint" id="bombHint">Say something in the category, pass the phone to the next player. Whoever's holding it when it blows… drinks 3!</p>
+    <button class="btn btn-primary btn-block" id="bombBtn" style="max-width:420px">START THE BOMB</button>
+  </div>
+</section>
+
+<!-- ================= HIGHER / LOWER ================= -->
+<section class="screen" id="screen-hl">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Exit</button>
+    <h2>🃏 Higher or Lower</h2>
+    <span class="meta" id="hlTurn"></span>
+  </div>
+  <div class="hl-stage">
+    <div id="hlCardArea"></div>
+    <div class="hl-verdict" id="hlVerdict"></div>
+    <div class="hl-streak">Streak: <b id="hlStreak">0</b> / 3 — wrong = drink, 3 right = give out 3 & pass the phone</div>
+    <div class="btn-row" style="width:100%;max-width:420px">
+      <button class="btn btn-ghost" id="hlLower">⬇️ Lower</button>
+      <button class="btn btn-primary" id="hlHigher">⬆️ Higher</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLASSICS ================= -->
+<section class="screen" id="screen-classics">
+  <div class="topbar">
+    <button class="back" data-nav="screen-home">‹ Back</button>
+    <h2>📖 Classics Rulebook</h2>
+  </div>
+  <div class="wrap">
+    <p class="hint">The legendary IRL games every party host should know — with everything you need to run them.</p>
+    <div id="classicsList"></div>
+  </div>
+</section>
+
+<!-- ================= CLASSIC DETAIL / SAFETY MODALS ================= -->
+<div class="modal" id="classicModal">
+  <div class="modal-card" id="classicModalBody"></div>
+</div>
+
+<div class="modal" id="safetyModal">
+  <div class="modal-card">
+    <h2>💧 Party smart</h2>
+    <ul>
+      <li><b>Hydrate:</b> a glass of water between drinks is the real MVP move.</li>
+      <li><b>Eat first:</b> never start a game night on an empty stomach.</li>
+      <li><b>No pressure:</b> anyone can skip any card or swap alcohol for water/soda. The game is the fun part.</li>
+      <li><b>Know your limit:</b> "finish your drink" is always optional. Sips over shots.</li>
+      <li><b>Never drink and drive:</b> plan your ride home before the first sip.</li>
+      <li><b>Look after each other:</b> if someone's had too much, the game pauses. Friends first.</li>
+    </ul>
+    <button class="btn btn-primary btn-block" data-close>Got it 🍻</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
