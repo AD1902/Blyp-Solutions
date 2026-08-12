@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Personal Fit · Tour Wellness (Demo)</title>
+<meta name="description" content="Demo interactivo: recorré Personal Fit con un tour animado por scroll. Technogym, entrenamiento personalizado, Pilates, Yoga y la Suite Sauna + Cold Plunge." />
+<meta name="robots" content="noindex" />
+
+<style>
+/* ============================================================
+   PERSONAL FIT — DEMO DE TOUR POR SCROLL
+   Hecho por Blyp Solutions. Página autocontenida (1 archivo).
+   ============================================================ */
+
+:root{
+  --bg:#08090b;
+  --bg2:#0f1114;
+  --ink:#f5f2ec;
+  --muted:#9b958b;
+  --sand:#d9bd94;      /* acento marca */
+  --sand-2:#b9986c;
+  --ice:#86d7ee;       /* cold plunge */
+  --hot:#ff8a4c;       /* sauna */
+  --line:rgba(255,255,255,.12);
+  --line-soft:rgba(255,255,255,.07);
+  --panel:rgba(16,18,21,.78);
+  --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --stage-h:100svh;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+.grain::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--sand);
+}
+
+/* ---------------- Barra superior ---------------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 22px;
+  background:linear-gradient(180deg,rgba(8,9,11,.88),rgba(8,9,11,0));
+  transition:background .3s ease;
+}
+.mark{display:flex;align-items:center;gap:11px;text-decoration:none}
+.mark-glyph{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--sand),var(--sand-2));
+  color:#141210;display:grid;place-items:center;
+  font-weight:800;font-size:13px;letter-spacing:-.04em;
+}
+.mark-txt{line-height:1}
+.mark-txt b{display:block;font-size:15px;letter-spacing:.02em}
+.mark-txt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+
+.topbar-right{display:flex;align-items:center;gap:10px}
+.demo-chip{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);
+  background:rgba(255,255,255,.04);white-space:nowrap;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;border-radius:999px;
+  padding:12px 20px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;
+  transition:transform .12s ease,background .25s ease,border-color .25s ease,opacity .25s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:linear-gradient(140deg,var(--sand),var(--sand-2));color:#161310}
+.btn-solid:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.05);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 15px;font-size:13px}
+
+/* ---------------- Hero ---------------- */
+.hero{
+  position:relative;min-height:100svh;display:grid;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 620px at 78% 22%,rgba(217,189,148,.20),transparent 62%),
+    radial-gradient(700px 520px at 12% 88%,rgba(134,215,238,.12),transparent 60%),
+    linear-gradient(180deg,#0a0b0e 0%,#0b0d10 55%,#08090b 100%);
+}
+.hero-inner{position:relative;z-index:3;padding:120px 0 96px}
+.hero h1{
+  margin:16px 0 0;
+  font-size:clamp(40px,7.4vw,88px);
+  line-height:.98;letter-spacing:-.035em;font-weight:800;
+  max-width:16ch;
+}
+.hero h1 em{font-style:normal;color:var(--sand)}
+.hero p.lead{
+  margin:22px 0 0;max-width:56ch;
+  font-size:clamp(15px,1.7vw,18.5px);line-height:1.6;color:var(--muted);
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-stats{
+  display:flex;gap:34px;flex-wrap:wrap;margin-top:56px;
+  padding-top:26px;border-top:1px solid var(--line-soft);
+}
+.hero-stats div b{display:block;font-size:26px;letter-spacing:-.02em}
+.hero-stats div span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.scroll-cue i{
+  width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--sand));
+  animation:cue 2s ease-in-out infinite;
+}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------------- TOUR ---------------- */
+.tour{position:relative}
+.stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  background:#06070a;
+}
+.camera{
+  position:absolute;inset:0;
+  transform:translate3d(calc(var(--pos,0) * -100%),0,0);
+  will-change:transform;
+}
+.scene{
+  position:absolute;top:0;left:calc(var(--i) * 100%);
+  width:100%;height:100%;overflow:hidden;
+}
+
+/* capas del set */
+.layer{position:absolute;inset:-6%;}
+.layer-photo{
+  z-index:1;opacity:0;transition:opacity .8s ease;
+  background-size:cover;background-position:center;
+  transform:translate3d(calc(var(--local,0) * 26%),0,0) scale(var(--z,1.06));
+  will-change:transform;
+}
+.scene.has-photo .layer-photo{opacity:1}
+.layer-art{
+  z-index:2;
+  transform:translate3d(calc(var(--local,0) * 26%),0,0) scale(var(--z,1.06));
+  will-change:transform;
+}
+.scene.has-photo .layer-art{opacity:.22;mix-blend-mode:soft-light}
+.layer-art svg{width:100%;height:100%;display:block}
+.layer-fx{
+  z-index:3;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 40%,transparent 38%,rgba(4,5,7,.72) 100%),
+    linear-gradient(90deg,rgba(4,5,7,.8),transparent 22%,transparent 78%,rgba(4,5,7,.8));
+}
+.scene-blur{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  backdrop-filter:blur(var(--blur,0px));
+  -webkit-backdrop-filter:blur(var(--blur,0px));
+  background:rgba(6,7,10,var(--dim,0));
+}
+
+/* props flotantes dentro de la escena */
+.props{position:absolute;inset:0;z-index:5;pointer-events:none}
+.prop{
+  position:absolute;
+  transform:translate3d(calc(var(--local,0) * -34%),0,0);
+  will-change:transform;
+}
+.tagpin{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 13px 8px 9px;border-radius:999px;
+  background:rgba(10,12,15,.72);border:1px solid var(--line);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  font-size:12.5px;color:var(--ink);white-space:nowrap;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.scene.is-active .tagpin{opacity:1;transform:translateY(0)}
+.scene.is-active .tagpin:nth-child(2){transition-delay:.12s}
+.scene.is-active .tagpin:nth-child(3){transition-delay:.22s}
+.tagpin b{width:7px;height:7px;border-radius:50%;background:var(--sand);flex:0 0 auto;
+  box-shadow:0 0 0 4px rgba(217,189,148,.16)}
+.tagpin.cold b{background:var(--ice);box-shadow:0 0 0 4px rgba(134,215,238,.16)}
+.tagpin.warm b{background:var(--hot);box-shadow:0 0 0 4px rgba(255,138,76,.16)}
+
+/* ---------------- HUD ---------------- */
+.hud{position:absolute;inset:0;z-index:10;pointer-events:none}
+
+/* barra de progreso superior */
+.progress{
+  position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.08);
+}
+.progress i{
+  display:block;height:100%;width:calc(var(--p,0) * 100%);
+  background:linear-gradient(90deg,var(--sand-2),var(--sand));
+  transition:width .08s linear;
+}
+
+/* contador */
+.counter{
+  position:absolute;top:76px;left:34px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);
+}
+.counter b{color:var(--ink);font-size:34px;letter-spacing:-.02em;display:block;margin-bottom:2px;font-weight:700}
+
+/* panel de specs */
+.panel{
+  position:absolute;right:34px;bottom:118px;width:min(410px,38vw);
+  pointer-events:auto;
+}
+.card{
+  position:relative;overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;
+  backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+  padding:22px 22px 20px;
+  opacity:0;transform:translateY(26px) scale(.985);
+  transition:opacity .45s cubic-bezier(.2,.7,.3,1),transform .45s cubic-bezier(.2,.7,.3,1);
+}
+.card.on{opacity:1;transform:none}
+/* línea de escaneo al "llegar" */
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(217,189,148,.16),transparent);
+  transform:translateY(-100%);
+}
+.card.on::before{animation:scan .9s cubic-bezier(.3,.7,.3,1) .05s 1}
+@keyframes scan{to{transform:translateY(100%)}}
+
+.card h3{margin:10px 0 0;font-size:27px;line-height:1.08;letter-spacing:-.025em}
+.card .blurb{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+
+.specs{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line-soft)}
+.specs li{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:7px 0;font-size:13px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.card.on .specs li{opacity:1;transform:none}
+.card.on .specs li:nth-child(1){transition-delay:.16s}
+.card.on .specs li:nth-child(2){transition-delay:.24s}
+.card.on .specs li:nth-child(3){transition-delay:.32s}
+.card.on .specs li:nth-child(4){transition-delay:.40s}
+.card.on .specs li:nth-child(5){transition-delay:.48s}
+.specs .k{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;flex:0 0 auto;max-width:44%}
+.specs .v{text-align:right;font-weight:560}
+
+.access{
+  margin-top:16px;display:flex;align-items:center;gap:9px;
+  padding:11px 13px;border-radius:13px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12.5px;
+}
+.access .dot{width:7px;height:7px;border-radius:50%;background:var(--sand);flex:0 0 auto}
+.access.reserva{border-color:rgba(134,215,238,.34);background:rgba(134,215,238,.09)}
+.access.reserva .dot{background:var(--ice)}
+.access.paquete{border-color:rgba(217,189,148,.34);background:rgba(217,189,148,.08)}
+
+/* tabs (suite sauna / cold plunge) */
+.tabs{display:flex;gap:7px;margin:16px 0 0}
+.tab{
+  flex:1;padding:10px 8px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12.5px;font-weight:600;text-align:center;
+  transition:background .22s ease,border-color .22s ease,color .22s ease;
+}
+.tab[aria-selected="true"][data-tone="hot"]{background:rgba(255,138,76,.16);border-color:rgba(255,138,76,.45);color:#ffd0b4}
+.tab[aria-selected="true"][data-tone="cold"]{background:rgba(134,215,238,.16);border-color:rgba(134,215,238,.45);color:#cdeef8}
+.suite-note{
+  margin-top:14px;padding:11px 13px;border-radius:13px;font-size:12.5px;line-height:1.5;
+  border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:var(--muted);
+}
+.suite-note b{color:var(--ink);font-weight:600}
+
+/* minimapa / plano */
+.minimap{
+  position:absolute;left:34px;right:34px;bottom:28px;
+  display:flex;align-items:center;gap:18px;pointer-events:auto;
+}
+.minimap-title{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
+}
+.plan{flex:1;height:76px}
+.plan svg{width:100%;height:100%;overflow:visible}
+.plan .room{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.1)}
+.plan .route{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5;stroke-dasharray:4 5}
+.plan .node{fill:#0a0b0e;stroke:rgba(255,255,255,.28);stroke-width:1.5;cursor:pointer}
+.plan .node.done{stroke:var(--sand-2)}
+.plan .label{
+  font-family:var(--mono);font-size:8.4px;letter-spacing:.1em;text-transform:uppercase;
+  fill:var(--muted);cursor:pointer;
+}
+.plan .label.on{fill:var(--ink)}
+.plan .walker{fill:var(--sand);filter:drop-shadow(0 0 8px rgba(217,189,148,.7))}
+.plan .walker-halo{fill:rgba(217,189,148,.18)}
+
+/* ---------------- Finale ---------------- */
+.finale{
+  position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#06070a,#0b0d11 45%,#08090b);
+}
+.finale-bg{position:absolute;inset:0;z-index:0;opacity:.9}
+.finale-bg::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(760px 560px at 50% 34%,rgba(217,189,148,.20),transparent 66%),
+    radial-gradient(620px 440px at 84% 84%,rgba(134,215,238,.10),transparent 62%);
+}
+.finale-inner{position:relative;z-index:3;padding:120px 0 44px;text-align:center}
+.finale h2{
+  margin:18px auto 0;max-width:15ch;
+  font-size:clamp(38px,6.6vw,82px);line-height:.98;letter-spacing:-.035em;font-weight:800;
+}
+.finale h2 em{font-style:normal;color:var(--sand)}
+.finale .sub{margin:24px auto 0;max-width:54ch;font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+.access-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin:52px 0 0;text-align:left;
+}
+.access-card{
+  border:1px solid var(--line);border-radius:18px;padding:20px;
+  background:rgba(255,255,255,.035);
+}
+.access-card .tier{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.access-card h4{margin:12px 0 0;font-size:17.5px;letter-spacing:-.015em}
+.access-card p{margin:9px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.access-card .lock{
+  margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:7px;color:var(--muted);
+}
+.access-card .lock::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ice)}
+
+.cta-box{
+  margin:56px auto 0;max-width:660px;
+  border:1px solid var(--line);border-radius:24px;padding:34px 30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.cta-box h3{margin:0;font-size:clamp(21px,2.6vw,28px);letter-spacing:-.02em;line-height:1.2}
+.cta-box p{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.cta-fine{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+.foot{
+  border-top:1px solid var(--line-soft);padding:34px 0;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;
+  font-size:13px;color:var(--muted);
+}
+.foot a{color:var(--sand);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* ---------------- Modal demo ---------------- */
+.overlay{
+  position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:22px;
+  background:rgba(4,5,7,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.overlay.open{display:grid}
+.modal{
+  width:min(520px,100%);border:1px solid var(--line);border-radius:22px;
+  background:#0e1013;box-shadow:0 40px 90px rgba(0,0,0,.6);padding:26px;
+}
+.modal h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.modal p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.field{margin-top:14px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select{
+  width:100%;padding:12px 13px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+  font-family:var(--sans);font-size:14px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:rgba(217,189,148,.55)}
+.modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.modal-note{
+  margin-top:16px;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5;
+  border:1px dashed rgba(255,255,255,.2);color:var(--muted);
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:900px){
+  .counter{top:66px;left:20px}
+  .counter b{font-size:26px}
+  .panel{
+    right:14px;left:14px;bottom:96px;width:auto;
+  }
+  .card{padding:15px 16px 14px;border-radius:17px}
+  .card h3{font-size:20px;margin-top:7px}
+  .card .blurb{
+    margin-top:7px;font-size:12.5px;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .specs{margin-top:12px;padding-top:10px}
+  .specs li{font-size:12.5px;padding:5px 0}
+  .tabs{margin-top:12px}
+  .tab{padding:8px 6px;font-size:12px}
+  .suite-note{margin-top:10px;padding:9px 11px;font-size:11.5px;line-height:1.45}
+  .access{margin-top:11px;padding:9px 11px;font-size:12px}
+  .minimap{left:16px;right:16px;bottom:20px;gap:12px}
+  .minimap-title{display:none}
+  .plan{height:60px}
+  .props{display:none}
+
+  /* En vertical el recorte "slice" dejaría una tira ilegible de la sala.
+     Mostramos la escena completa como una banda 16:9 sobre el fondo. */
+  .layer-art{display:grid;align-content:start;padding-top:13svh}
+  .layer-art svg{width:100%;height:auto;aspect-ratio:1600/900}
+  .layer-photo{
+    background-position:center 26%;
+    top:calc(13svh - 6%);bottom:auto;height:auto;aspect-ratio:1600/900;
+  }
+  .layer-fx{
+    background:
+      radial-gradient(120% 70% at 50% 30%,transparent 40%,rgba(4,5,7,.78) 100%),
+      linear-gradient(180deg,rgba(4,5,7,.55),transparent 18%,transparent 62%,rgba(4,5,7,.9) 100%);
+  }
+  .access-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+}
+@media (max-width:520px){
+  .topbar{padding:11px 16px}
+  .demo-chip{display:none}
+  .panel{bottom:90px}
+  .specs li:nth-child(n+5){display:none}
+  .card .blurb{-webkit-line-clamp:2}
+  .suite-note{
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+}
+
+/* ---------------- Movimiento reducido ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .stage{position:relative;height:auto}
+  .camera{transform:none;position:relative;display:grid;gap:6px}
+  .scene{position:relative;left:auto;height:86svh}
+  .layer-photo,.layer-art{transform:none}
+  .scene-blur{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
+  .card,.specs li,.tagpin,.reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .card::before{display:none}
+  .hud{display:none}                 /* el HUD flotante se reemplaza por fichas fijas */
+  .scene .panel{z-index:12;pointer-events:auto}
+  .scroll-cue i{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== BARRA ===================== -->
+<header class="topbar" id="topbar">
+  <a class="mark" href="#top">
+    <span class="mark-glyph">PF</span>
+    <span class="mark-txt"><b>Personal Fit</b><span>Wellness Center</span></span>
+  </a>
+  <div class="topbar-right">
+    <span class="demo-chip">Demo · Blyp Solutions</span>
+    <button class="btn btn-ghost btn-sm" data-open-contact type="button">Contactar</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero grain">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Costa Rica · Wellness Center</div>
+      <h1>No es un gimnasio.<br />Es un <em>recorrido</em> por tu bienestar.</h1>
+      <p class="lead">
+        Bajá y caminá con nosotros. El tour se detiene en cada espacio y te muestra
+        exactamente qué encontrás ahí: equipo Technogym de última generación, clases
+        personalizadas, Pilates, Yoga y nuestra Suite de Sauna + Cold Plunge.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#tour">Empezar el tour</a>
+        <button class="btn btn-ghost" type="button" data-open-contact>Hablar con Personal Fit</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><span>Espacios</span></div>
+        <div><b>Technogym</b><span>Equipo insignia</span></div>
+        <div><b>2 en 1</b><span>Sauna + Cold Plunge</span></div>
+        <div><b>45 min</b><span>Sesión de suite</span></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+  </section>
+
+  <!-- ===================== TOUR ===================== -->
+  <section class="tour" id="tour">
+    <div class="stage grain" id="stage">
+      <div class="camera" id="camera"><!-- escenas inyectadas por JS --></div>
+
+      <div class="hud">
+        <div class="progress"><i id="progressBar"></i></div>
+
+        <div class="counter" aria-hidden="true">
+          <b id="counterNum">01</b>
+          <span id="counterTotal">/ 06</span>
+        </div>
+
+        <div class="panel">
+          <div class="card" id="panelCard"></div>
+        </div>
+
+        <div class="minimap">
+          <div class="minimap-title">Plano del<br />recorrido</div>
+          <div class="plan" id="plan"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINALE ===================== -->
+  <section class="finale grain" id="finale">
+    <div class="finale-bg" aria-hidden="true"></div>
+    <div class="wrap finale-inner">
+      <div class="eyebrow reveal">Fin del recorrido</div>
+      <h2 class="reveal d1">Sé parte del mejor <em>centro de wellness</em>.</h2>
+      <p class="sub reveal d2">
+        Ya viste los espacios. Lo que sigue es tuyo: definir tu plan, tu horario y
+        qué tanto acceso querés. Eso no se resuelve en una página — se resuelve
+        hablando con nosotros.
+      </p>
+
+      <div class="access-grid">
+        <div class="access-card reveal d1">
+          <div class="tier">Acceso 01</div>
+          <h4>Membresía de piso</h4>
+          <p>Piso principal Technogym, vestidores y clases abiertas según disponibilidad del día.</p>
+          <div class="lock">Cupos por horario</div>
+        </div>
+        <div class="access-card reveal d2">
+          <div class="tier">Acceso 02</div>
+          <h4>Clases y entrenamiento 1:1</h4>
+          <p>Pilates Reformer, Yoga y sesiones personalizadas con evaluación y plan de 12 semanas.</p>
+          <div class="lock">Por paquete</div>
+        </div>
+        <div class="access-card reveal d3">
+          <div class="tier">Acceso 03</div>
+          <h4>Suite Sauna + Cold Plunge</h4>
+          <p>Suite privada con ambas salas juntas. Se agenda por bloque de 45 minutos.</p>
+          <div class="lock">Solo por reserva</div>
+        </div>
+      </div>
+
+      <div class="cta-box reveal d2">
+        <h3>¿Querés más acceso? Contactá a Personal Fit.</h3>
+        <p>
+          Los horarios de la Suite, los paquetes de entrenamiento y los cupos de clases
+          se coordinan de forma directa. Escribinos y armamos tu acceso a la medida.
+        </p>
+        <div class="cta-actions">
+          <button class="btn btn-solid" type="button" data-open-contact>Contactar a Personal Fit</button>
+          <a class="btn btn-ghost" href="#tour">Volver a ver el tour</a>
+        </div>
+        <div class="cta-fine">Demo · el formulario no envía información real</div>
+      </div>
+
+      <div class="foot">
+        <div>© <span id="year"></span> Personal Fit — demo de concepto.</div>
+        <div>Diseñado y desarrollado por <a href="../../index.html">Blyp Solutions</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== MODAL ===================== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <h3 id="mTitle">Contactar a Personal Fit</h3>
+    <p>Dejanos saber qué te interesa y coordinamos acceso, horarios y disponibilidad.</p>
+    <div class="field">
+      <label for="fName">Nombre</label>
+      <input id="fName" type="text" placeholder="Tu nombre" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="fInterest">Me interesa</label>
+      <select id="fInterest">
+        <option>Membresía de piso (Technogym)</option>
+        <option>Clases personalizadas 1:1</option>
+        <option>Pilates Reformer</option>
+        <option>Yoga</option>
+        <option>Suite Sauna + Cold Plunge</option>
+        <option>Todo el centro</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fContact">WhatsApp o correo</label>
+      <input id="fContact" type="text" placeholder="Para responderte" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-solid" type="button" id="mSend">Enviar solicitud</button>
+      <button class="btn btn-ghost" type="button" id="mClose">Cerrar</button>
+    </div>
+    <div class="modal-note" id="mNote">
+      Esta es una demo construida por Blyp Solutions. En la versión real, este formulario
+      se conecta al WhatsApp de Personal Fit o a un bot que agenda la sesión automáticamente.
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:40px 22px;max-width:700px;margin:0 auto;color:#9b958b">
+    Este tour usa animación por scroll y necesita JavaScript activado.
+  </div>
+</noscript>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   1) CONFIGURACIÓN
+   ------------------------------------------------------------
+   Para usar fotos reales de Personal Fit: reemplazá las rutas
+   en "photos" por las imágenes del gimnasio (ej. "fotos/sala-1.jpg").
+   Se prueban en orden; si ninguna carga, queda la ilustración SVG.
+   ============================================================ */
+
+var USE_STOCK_PHOTOS = true;   // false = solo ilustración SVG
+var SETTLE = true;             // el tour "se acomoda" en cada parada
+var DWELL_W  = 0.62;           // peso de la pausa en cada parada
+var TRAVEL_W = 1.0;            // peso del desplazamiento entre paradas
+
+function stock(id, w){
+  return "https://images.unsplash.com/photo-" + id +
+         "?auto=format&fit=crop&w=" + (w||1600) + "&q=70";
+}
+
+/* ============================================================
+   2) ILUSTRACIONES DE CADA SALA (SVG, sin dependencias)
+   ============================================================ */
+
+function svg(inner, defs){
+  return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+         '<defs>' + (defs||'') + '</defs>' + inner + '</svg>';
+}
+function grad(id, c1, c2, vertical){
+  return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(vertical?0:1)+'" y2="'+(vertical?1:0)+'">' +
+         '<stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient>';
+}
+function glow(id, color){
+  return '<radialGradient id="'+id+'"><stop offset="0" stop-color="'+color+'" stop-opacity=".85"/>' +
+         '<stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient>';
+}
+function floorRefl(y){
+  return '<rect x="0" y="'+y+'" width="1600" height="'+(900-y)+'" fill="#05070a"/>' +
+         '<rect x="0" y="'+y+'" width="1600" height="'+(900-y)+'" fill="url(#gFloor)" opacity=".5"/>' +
+         '<rect x="0" y="'+y+'" width="1600" height="2" fill="rgba(255,255,255,.10)"/>';
+}
+
+/* --- 01 Recepción --- */
+var ART_LOBBY = svg(
+  '<rect width="1600" height="900" fill="url(#gWall)"/>' +
+  '<circle cx="1180" cy="300" r="420" fill="url(#gWarm)" opacity=".55"/>' +
+  /* paneles de madera */
+  (function(){var s='';for(var x=60;x<1600;x+=58){s+='<rect x="'+x+'" y="120" width="30" height="500" fill="rgba(217,189,148,.05)"/>';}return s;})() +
+  /* letras en pared */
+  '<text x="258" y="330" font-family="Helvetica,Arial" font-size="72" font-weight="700" letter-spacing="8" fill="rgba(245,242,236,.11)">PERSONAL FIT</text>' +
+  '<text x="262" y="378" font-family="monospace" font-size="18" letter-spacing="13" fill="rgba(217,189,148,.32)">WELLNESS CENTER</text>' +
+  /* lámparas colgantes */
+  (function(){var s='',xs=[420,610,800];for(var i=0;i<3;i++){var x=xs[i];
+    s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+(180+i*18)+'" stroke="rgba(255,255,255,.14)" stroke-width="2"/>';
+    s+='<ellipse cx="'+x+'" cy="'+(190+i*18)+'" rx="34" ry="16" fill="rgba(217,189,148,.22)"/>';
+    s+='<circle cx="'+x+'" cy="'+(202+i*18)+'" r="70" fill="url(#gWarm)" opacity=".45"/>';}
+    return s;})() +
+  /* mostrador */
+  '<path d="M300 690 L980 690 L1010 630 L330 630 Z" fill="rgba(217,189,148,.16)"/>' +
+  '<rect x="300" y="690" width="680" height="14" fill="rgba(255,255,255,.10)"/>' +
+  '<rect x="330" y="630" width="680" height="8" rx="4" fill="rgba(217,189,148,.38)"/>' +
+  /* plantas */
+  '<g opacity=".55" fill="rgba(140,190,150,.5)">' +
+    '<path d="M1120 690 q-70 -140 10 -210 q40 90 30 210 z"/>' +
+    '<path d="M1150 690 q60 -120 130 -150 q-40 100 -100 150 z"/>' +
+    '<rect x="1095" y="690" width="120" height="70" rx="10" fill="rgba(255,255,255,.09)"/>' +
+  '</g>' +
+  '<g opacity=".4" fill="rgba(140,190,150,.5)">' +
+    '<path d="M226 680 q-56 -130 18 -196 q28 88 18 196 z"/>' +
+    '<rect x="196" y="680" width="104" height="62" rx="10" fill="rgba(255,255,255,.08)"/>' +
+  '</g>' +
+  floorRefl(756),
+  grad('gWall','#12141a','#0a0c10',true) + glow('gWarm','#d9bd94') + grad('gFloor','rgba(217,189,148,.14)','transparent',true)
+);
+
+/* --- 02 Technogym --- */
+function machine(x, scale, tone){
+  var s = 'transform="translate('+x+',0) scale('+scale+')"';
+  return '<g '+s+' opacity=".92">' +
+    /* base */
+    '<rect x="0" y="640" width="210" height="18" rx="8" fill="'+tone+'"/>' +
+    /* cinta inclinada */
+    '<path d="M6 640 L200 640 L214 560 L34 560 Z" fill="rgba(255,255,255,.16)"/>' +
+    '<path d="M14 632 L196 632 L206 570 L40 570 Z" fill="rgba(24,28,34,.85)"/>' +
+    (function(){var t='';for(var i=1;i<7;i++){var f=i/7;
+      t+='<line x1="'+(14+(26)*f)+'" y1="'+(632-62*f)+'" x2="'+(196+10*f)+'" y2="'+(632-62*f)+'" stroke="rgba(255,255,255,.06)" stroke-width="2"/>';}
+      return t;})() +
+    /* consola */
+    '<rect x="140" y="418" width="16" height="150" fill="'+tone+'"/>' +
+    '<rect x="86" y="352" width="128" height="82" rx="9" fill="rgba(10,12,16,.95)" stroke="rgba(217,189,148,.45)" stroke-width="2"/>' +
+    '<rect x="98" y="366" width="104" height="42" rx="4" fill="rgba(134,215,238,.20)"/>' +
+    '<rect x="98" y="416" width="60" height="7" rx="3" fill="rgba(217,189,148,.55)"/>' +
+    /* barras laterales */
+    '<rect x="40" y="470" width="12" height="120" rx="6" fill="'+tone+'"/>' +
+    '<rect x="196" y="470" width="12" height="120" rx="6" fill="'+tone+'"/>' +
+  '</g>';
+}
+var ART_TECHNO = svg(
+  '<rect width="1600" height="900" fill="url(#gWall2)"/>' +
+  /* ventanal */
+  '<rect x="80" y="90" width="1440" height="470" fill="url(#gWin)" opacity=".5"/>' +
+  (function(){var s='';for(var x=80;x<=1520;x+=180){s+='<line x1="'+x+'" y1="90" x2="'+x+'" y2="560" stroke="rgba(255,255,255,.13)" stroke-width="4"/>';}
+    s+='<line x1="80" y1="330" x2="1520" y2="330" stroke="rgba(255,255,255,.13)" stroke-width="4"/>';return s;})() +
+  /* luces de techo */
+  (function(){var s='';for(var i=0;i<5;i++){var x=200+i*300;
+    s+='<rect x="'+(x-90)+'" y="40" width="180" height="9" rx="4" fill="rgba(217,189,148,.55)"/>';
+    s+='<ellipse cx="'+x+'" cy="120" rx="190" ry="110" fill="url(#gWarm2)" opacity=".18"/>';}return s;})() +
+  /* fila de máquinas */
+  machine(215, 1.0,  'rgba(230,232,238,.55)') +
+  machine(432, 1.0,  'rgba(230,232,238,.5)') +
+  machine(649, 1.0,  'rgba(230,232,238,.45)') +
+  machine(866, 1.0,  'rgba(230,232,238,.4)') +
+  /* torre de cables al fondo derecha */
+  '<g opacity=".5">' +
+    '<rect x="1170" y="300" width="20" height="360" fill="rgba(230,232,238,.4)"/>' +
+    '<rect x="1240" y="300" width="20" height="360" fill="rgba(230,232,238,.4)"/>' +
+    '<rect x="1160" y="290" width="110" height="16" rx="8" fill="rgba(230,232,238,.45)"/>' +
+    (function(){var s='';for(var i=0;i<6;i++){s+='<rect x="1178" y="'+(340+i*34)+'" width="74" height="22" rx="5" fill="rgba(217,189,148,.30)"/>';}return s;})() +
+  '</g>' +
+  floorRefl(700),
+  grad('gWall2','#0e1116','#07090d',true) + grad('gWin','#2a3a4a','#0d1218',true) +
+  glow('gWarm2','#d9bd94') + grad('gFloor','rgba(217,189,148,.12)','transparent',true)
+);
+
+/* --- 03 Entrenamiento personalizado --- */
+var ART_PERSONAL = svg(
+  '<rect width="1600" height="900" fill="url(#gWall3)"/>' +
+  /* espejo de pared */
+  '<rect x="210" y="140" width="760" height="500" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width="3"/>' +
+  '<path d="M210 520 L970 140 L970 262 L430 640 L210 640 Z" fill="rgba(255,255,255,.035)"/>' +
+  /* haz de luz sobre la dupla */
+  '<path d="M700 0 L1010 0 L950 700 L660 700 Z" fill="url(#gBeam)" opacity=".3"/>' +
+
+  /* rack de mancuernas */
+  '<g opacity=".6">' +
+    '<path d="M232 618 L432 618 L432 660 L232 660 Z" fill="rgba(230,232,238,.26)"/>' +
+    '<path d="M244 558 L420 558 L432 608 L232 608 Z" fill="rgba(230,232,238,.18)"/>' +
+    (function(){var s='';for(var i=0;i<5;i++){var x=254+i*36;
+      s+='<rect x="'+x+'" y="'+(584-i*2)+'" width="26" height="14" rx="6" fill="rgba(217,189,148,.55)"/>';}return s;})() +
+  '</g>' +
+
+  /* cliente sentado en banca, press de hombros */
+  '<g transform="translate(566,688)">' +
+    '<rect x="-118" y="-72" width="236" height="16" rx="7" fill="rgba(230,232,238,.34)"/>' +
+    '<rect x="-104" y="-58" width="14" height="58" rx="5" fill="rgba(230,232,238,.26)"/>' +
+    '<rect x="90" y="-58" width="14" height="58" rx="5" fill="rgba(230,232,238,.26)"/>' +
+    '<g stroke="rgba(217,189,148,.88)" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="-6" cy="-224" r="23" fill="rgba(217,189,148,.88)" stroke="none"/>' +
+      '<path d="M-6 -196 L-2 -106" stroke-width="44"/>' +
+      '<path d="M-2 -88 L84 -80" stroke-width="24"/>' +
+      '<path d="M84 -80 L90 -8" stroke-width="18"/>' +
+      '<path d="M-14 -190 L-52 -230 L-46 -270" stroke-width="14"/>' +
+      '<path d="M2 -190 L40 -230 L34 -270" stroke-width="14"/>' +
+    '</g>' +
+    '<g fill="rgba(230,232,238,.75)">' +
+      '<rect x="-76" y="-280" width="60" height="12" rx="6"/>' +
+      '<rect x="-82" y="-288" width="12" height="28" rx="5"/><rect x="-26" y="-288" width="12" height="28" rx="5"/>' +
+      '<rect x="4" y="-280" width="60" height="12" rx="6"/>' +
+      '<rect x="-2" y="-288" width="12" height="28" rx="5"/><rect x="54" y="-288" width="12" height="28" rx="5"/>' +
+    '</g>' +
+  '</g>' +
+
+  /* coach corrigiendo */
+  '<g transform="translate(886,688)" stroke="rgba(245,242,236,.82)" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="0" cy="-268" r="24" fill="rgba(245,242,236,.82)" stroke="none"/>' +
+    '<path d="M0 -240 L0 -154" stroke-width="48"/>' +
+    '<path d="M-6 -228 L-46 -190 L-34 -150" stroke-width="15"/>' +
+    '<path d="M6 -228 L-30 -206 L-70 -216" stroke-width="15"/>' +
+    '<path d="M-8 -156 L-26 -82 L-22 -6" stroke-width="17"/>' +
+    '<path d="M8 -156 L28 -84 L24 -6" stroke-width="17"/>' +
+  '</g>' +
+  floorRefl(688),
+  grad('gWall3','#101319','#080a0e',true) + grad('gBeam','rgba(217,189,148,.5)','transparent',true) +
+  grad('gFloor','rgba(217,189,148,.10)','transparent',true)
+);
+
+/* --- 04 Pilates Reformer --- */
+function reformer(x,y,s,op){
+  return '<g transform="translate('+x+','+y+') scale('+s+')" opacity="'+op+'">' +
+    /* rieles */
+    '<rect x="0" y="60" width="520" height="12" rx="6" fill="rgba(230,232,238,.5)"/>' +
+    '<rect x="0" y="92" width="520" height="12" rx="6" fill="rgba(230,232,238,.38)"/>' +
+    /* patas */
+    '<rect x="24" y="104" width="14" height="86" rx="6" fill="rgba(230,232,238,.4)"/>' +
+    '<rect x="482" y="104" width="14" height="86" rx="6" fill="rgba(230,232,238,.4)"/>' +
+    /* carro */
+    '<rect x="150" y="24" width="220" height="44" rx="10" fill="rgba(217,189,148,.55)"/>' +
+    '<rect x="150" y="18" width="220" height="10" rx="5" fill="rgba(245,242,236,.5)"/>' +
+    /* footbar */
+    '<path d="M436 60 L436 -20 L500 -20" stroke="rgba(230,232,238,.6)" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+    /* resortes */
+    (function(){var t='';for(var i=0;i<4;i++){t+='<line x1="380" y1="'+(36+i*9)+'" x2="432" y2="'+(40+i*9)+'" stroke="rgba(134,215,238,.55)" stroke-width="3"/>';}return t;})() +
+    /* correas */
+    '<path d="M20 46 q60 40 130 8" stroke="rgba(245,242,236,.45)" stroke-width="4" fill="none"/>' +
+    '<path d="M20 78 q60 44 130 12" stroke="rgba(245,242,236,.35)" stroke-width="4" fill="none"/>' +
+    '<circle cx="18" cy="46" r="9" fill="rgba(245,242,236,.5)"/>' +
+    '<circle cx="18" cy="78" r="9" fill="rgba(245,242,236,.4)"/>' +
+  '</g>';
+}
+var ART_PILATES = svg(
+  '<rect width="1600" height="900" fill="url(#gWall4)"/>' +
+  /* ventanales en arco */
+  (function(){var s='';for(var i=0;i<4;i++){var x=140+i*360;
+    s+='<path d="M'+x+' 540 L'+x+' 240 a110 110 0 0 1 220 0 L'+(x+220)+' 540 Z" fill="url(#gWin4)" opacity=".45" stroke="rgba(255,255,255,.12)" stroke-width="3"/>';
+    s+='<line x1="'+(x+110)+'" y1="140" x2="'+(x+110)+'" y2="540" stroke="rgba(255,255,255,.10)" stroke-width="3"/>';}
+    return s;})() +
+  reformer(250, 496, 0.95, '.95') +
+  reformer(600, 616, 1.18, '.7') +
+  /* repisa de props en la pared */
+  '<rect x="214" y="308" width="164" height="10" rx="5" fill="rgba(230,232,238,.28)"/>' +
+  '<circle cx="250" cy="290" r="17" fill="rgba(217,189,148,.45)"/>' +
+  '<circle cx="292" cy="292" r="14" fill="rgba(217,189,148,.30)"/>' +
+  '<rect x="318" y="278" width="48" height="30" rx="13" fill="rgba(230,232,238,.26)"/>' +
+  floorRefl(786),
+  grad('gWall4','#12141b','#090b0f',true) + grad('gWin4','#3a4656','#0f141b',true) +
+  grad('gFloor','rgba(217,189,148,.10)','transparent',true)
+);
+
+/* --- 05 Yoga --- */
+var ART_YOGA = svg(
+  '<rect width="1600" height="900" fill="url(#gWall5)"/>' +
+  '<circle cx="700" cy="330" r="250" fill="url(#gSun)" opacity=".75"/>' +
+  '<circle cx="700" cy="330" r="132" fill="rgba(217,189,148,.30)"/>' +
+  /* plantas colgantes */
+  (function(){var s='',xs=[232,382,1150,1300];for(var i=0;i<xs.length;i++){var x=xs[i],h=140+((i*57)%120);
+    s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="rgba(255,255,255,.12)" stroke-width="2"/>';
+    s+='<circle cx="'+x+'" cy="'+(h+26)+'" r="30" fill="rgba(255,255,255,.07)"/>';
+    for(var j=0;j<5;j++){s+='<path d="M'+x+' '+(h+30)+' q'+(-40+j*20)+' '+(60+j*14)+' '+(-24+j*12)+' '+(120+j*10)+'" stroke="rgba(140,190,150,.45)" stroke-width="5" fill="none" stroke-linecap="round"/>';}}
+    return s;})() +
+  /* mats */
+  (function(){var s='',ys=[604,662,726],xs=[320,268,212],ws=[400,480,560];
+    for(var i=0;i<3;i++){s+='<rect x="'+xs[i]+'" y="'+ys[i]+'" width="'+ws[i]+'" height="'+(24+i*6)+'" rx="'+(12+i*3)+'" fill="rgba(217,189,148,'+(0.24+i*0.13)+')"/>';}
+    return s;})() +
+  /* silueta meditando (sobre el disco de luz) */
+  '<g fill="rgba(12,14,18,.88)" transform="translate(624,268)">' +
+    '<circle cx="70" cy="0" r="40"/>' +
+    '<path d="M20 60 q50 -28 100 0 q26 76 24 150 l-148 0 q-2 -74 24 -150 z"/>' +
+    '<path d="M-14 210 q84 -34 168 0 q10 22 -12 26 l-144 0 q-22 -4 -12 -26 z"/>' +
+  '</g>' +
+  /* bloques */
+  '<rect x="1000" y="704" width="70" height="40" rx="8" fill="rgba(245,242,236,.30)"/>' +
+  '<rect x="1000" y="664" width="70" height="36" rx="8" fill="rgba(245,242,236,.20)"/>' +
+  floorRefl(784),
+  grad('gWall5','#1a1512','#0a0b0e',true) + glow('gSun','#d9bd94') +
+  grad('gFloor','rgba(217,189,148,.14)','transparent',true)
+);
+
+/* --- 06 Suite Sauna + Cold Plunge (dividida) --- */
+var ART_SUITE = svg(
+  /* ---- lado sauna ---- */
+  '<rect x="0" y="0" width="706" height="900" fill="url(#gHot)"/>' +
+  (function(){var s='';for(var x=8;x<690;x+=52){s+='<rect x="'+x+'" y="60" width="34" height="700" rx="4" fill="rgba(255,138,76,.10)" stroke="rgba(255,138,76,.14)"/>';}return s;})() +
+  '<ellipse cx="400" cy="250" rx="340" ry="230" fill="url(#gHotGlow)" opacity=".55"/>' +
+  /* bancas */
+  '<path d="M170 618 L640 618 L658 568 L188 568 Z" fill="rgba(255,186,128,.34)"/>' +
+  '<path d="M170 558 L640 558 L654 514 L186 514 Z" fill="rgba(255,186,128,.24)"/>' +
+  '<rect x="170" y="618" width="470" height="12" fill="rgba(255,208,160,.44)"/>' +
+  '<rect x="186" y="556" width="468" height="8" fill="rgba(255,208,160,.30)"/>' +
+  /* estufa con piedras */
+  '<rect x="452" y="598" width="150" height="152" rx="12" fill="rgba(20,14,10,.85)" stroke="rgba(255,138,76,.4)" stroke-width="3"/>' +
+  (function(){var s='';for(var i=0;i<7;i++){s+='<circle cx="'+(474+(i%4)*38)+'" cy="'+(620+Math.floor(i/4)*30)+'" r="16" fill="rgba(255,138,76,'+(0.35+(i%3)*0.16)+')"/>';}return s;})() +
+  '<ellipse cx="527" cy="600" rx="140" ry="96" fill="url(#gHotGlow)" opacity=".6"/>' +
+  /* termómetro */
+  '<circle cx="282" cy="286" r="52" fill="rgba(15,10,8,.7)" stroke="rgba(255,138,76,.45)" stroke-width="3"/>' +
+  '<line x1="282" y1="286" x2="314" y2="254" stroke="rgba(255,138,76,.9)" stroke-width="5" stroke-linecap="round"/>' +
+
+  /* ---- divisoria: una sola suite, dos salas ---- */
+  '<rect x="706" y="0" width="22" height="900" fill="rgba(6,7,10,.92)"/>' +
+  '<rect x="712" y="210" width="10" height="480" rx="5" fill="rgba(245,242,236,.20)"/>' +
+
+  /* ---- lado cold plunge ---- */
+  '<rect x="728" y="0" width="872" height="900" fill="url(#gCold)"/>' +
+  (function(){var s='';for(var x=740;x<1600;x+=64){for(var y=60;y<520;y+=64){
+      s+='<rect x="'+x+'" y="'+y+'" width="56" height="56" rx="3" fill="rgba(134,215,238,.05)" stroke="rgba(134,215,238,.10)"/>';}}
+    return s;})() +
+  '<ellipse cx="1030" cy="620" rx="360" ry="240" fill="url(#gColdGlow)" opacity=".5"/>' +
+  /* tina */
+  '<path d="M762 506 L1146 506 L1122 764 L786 764 Z" fill="rgba(10,20,28,.9)" stroke="rgba(134,215,238,.38)" stroke-width="4"/>' +
+  '<path d="M774 546 L1134 546 L1114 744 L794 744 Z" fill="url(#gWater)"/>' +
+  /* ondas */
+  (function(){var s='';for(var i=0;i<4;i++){var y=586+i*42;
+    s+='<path d="M806 '+y+' q46 -13 92 0 t92 0 t92 0" stroke="rgba(214,244,252,'+(0.36-i*0.06)+')" stroke-width="3" fill="none"/>';}return s;})() +
+  /* vapor frío */
+  (function(){var s='';for(var i=0;i<5;i++){s+='<ellipse cx="'+(852+i*98)+'" cy="'+(486-(i%3)*38)+'" rx="'+(66+i*8)+'" ry="23" fill="rgba(214,244,252,.06)"/>';}return s;})() +
+  /* termómetro frío */
+  '<circle cx="988" cy="342" r="52" fill="rgba(8,16,22,.7)" stroke="rgba(134,215,238,.45)" stroke-width="3"/>' +
+  '<line x1="988" y1="342" x2="988" y2="298" stroke="rgba(134,215,238,.95)" stroke-width="5" stroke-linecap="round"/>' +
+  /* etiquetas de sala */
+  '<text x="342" y="238" font-family="monospace" font-size="24" letter-spacing="10" fill="rgba(255,138,76,.62)">SAUNA</text>' +
+  '<text x="776" y="238" font-family="monospace" font-size="24" letter-spacing="10" fill="rgba(134,215,238,.62)">COLD PLUNGE</text>' +
+  '<text transform="translate(688,566) rotate(-90)" font-family="monospace" font-size="16" letter-spacing="7" fill="rgba(245,242,236,.42)">UNA SOLA SUITE</text>',
+
+  grad('gHot','#1b1009','#0b0705',true) + glow('gHotGlow','#ff8a4c') +
+  grad('gCold','#08151d','#050a0e',true) + glow('gColdGlow','#86d7ee') +
+  grad('gWater','#0d3a4d','#071c26',true)
+);
+
+/* ============================================================
+   3) DATOS DE LAS PARADAS
+   ============================================================ */
+
+var SCENES = [
+  {
+    id:'lobby',
+    kicker:'Parada 01 · Recepción',
+    title:'La entrada',
+    blurb:'Acá arranca todo. Evaluación inicial, tu perfil y el plan que va a guiar cada espacio del recorrido.',
+    art:ART_LOBBY,
+    photos:[stock('1517836357463-d25dfeac3438'), stock('1540497077202-7c8a3999166f')],
+    specs:[
+      {k:'Horario',v:'Lun–Vie 5:00–21:00'},
+      {k:'Fin de semana',v:'Sáb–Dom 7:00–15:00'},
+      {k:'Primera visita',v:'Evaluación sin costo'},
+      {k:'Incluye',v:'Vestidores y lockers'}
+    ],
+    access:{tone:'', txt:'Entrada libre para visita guiada'},
+    pins:[
+      {x:'20%',y:'34%',t:'Check-in con tu app',c:''},
+      {x:'46%',y:'64%',t:'Evaluación inicial',c:''}
+    ]
+  },
+  {
+    id:'technogym',
+    kicker:'Parada 02 · Piso principal',
+    title:'Technogym, lo más nuevo',
+    blurb:'El piso insignia. Línea Artis® y Skill Line con ajuste biométrico: la máquina te reconoce y carga tu rutina sola.',
+    art:ART_TECHNO,
+    photos:[stock('1534438327276-14e5300c3a48'), stock('1571902943202-507ec2618e8f'), stock('1558611848-73f7eb4001a1')],
+    specs:[
+      {k:'Línea',v:'Artis® + Skill Line'},
+      {k:'Cardio',v:'Skillrun · Skillbike · Skillmill'},
+      {k:'Circuito',v:'Biocircuit™ guiado · 30 min'},
+      {k:'App',v:'mywellness® sincroniza tu rutina'},
+      {k:'Estaciones',v:'+40 en piso'}
+    ],
+    access:{tone:'', txt:'Incluido en la membresía de piso'},
+    pins:[
+      {x:'16%',y:'30%',t:'Ajuste biométrico automático',c:''},
+      {x:'58%',y:'22%',t:'Skillrun · pendiente 25%',c:''},
+      {x:'72%',y:'70%',t:'Biocircuit™ · 30 min',c:''}
+    ]
+  },
+  {
+    id:'personal',
+    kicker:'Parada 03 · Studio 1:1',
+    title:'Clases personalizadas',
+    blurb:'Uno a uno o en dueto. Se arma sobre tu evaluación funcional y se ajusta cada mes según lo que muestran tus datos.',
+    art:ART_PERSONAL,
+    photos:[stock('1571019614242-c5c5dee9f50b'), stock('1594381898411-846f7d193883')],
+    specs:[
+      {k:'Formato',v:'1:1 o dueto'},
+      {k:'Duración',v:'55 min por sesión'},
+      {k:'Arranque',v:'Evaluación funcional + composición'},
+      {k:'Plan',v:'12 semanas, ajuste mensual'},
+      {k:'Coaches',v:'Certificados Technogym'}
+    ],
+    access:{tone:'paquete', txt:'Por paquete — se coordina con el centro'},
+    pins:[
+      {x:'22%',y:'40%',t:'Corrección en tiempo real',c:''},
+      {x:'66%',y:'26%',t:'Plan de 12 semanas',c:''}
+    ]
+  },
+  {
+    id:'pilates',
+    kicker:'Parada 04 · Studio Pilates',
+    title:'Pilates Reformer',
+    blurb:'Grupos chicos, equipo completo y foco en core, postura y movilidad. Cada reformer se calibra a tu nivel.',
+    art:ART_PILATES,
+    photos:[stock('1518611012118-696072aa579a'), stock('1592432678016-e910b452f9a2')],
+    specs:[
+      {k:'Equipo',v:'Reformer · Cadillac · Wunda Chair'},
+      {k:'Grupo',v:'Máximo 6 personas'},
+      {k:'Duración',v:'50 min'},
+      {k:'Nivel',v:'Inicial a avanzado'},
+      {k:'Enfoque',v:'Core, postura y movilidad'}
+    ],
+    access:{tone:'reserva', txt:'Reserva previa · cupos limitados'},
+    pins:[
+      {x:'18%',y:'56%',t:'Resortes calibrados por nivel',c:''},
+      {x:'64%',y:'34%',t:'Máximo 6 personas',c:''}
+    ]
+  },
+  {
+    id:'yoga',
+    kicker:'Parada 05 · Sala Zen',
+    title:'Yoga',
+    blurb:'Luz regulable, piso tibio y silencio real. Cuatro estilos rotando en la semana, props incluidos.',
+    art:ART_YOGA,
+    photos:[stock('1506126613408-eca07ce68773'), stock('1544367567-0f2fcb009e0b'), stock('1575052814086-f385e2e2ad1b')],
+    specs:[
+      {k:'Estilos',v:'Vinyasa · Hatha · Yin · Restaurativo'},
+      {k:'Duración',v:'60 min'},
+      {k:'Capacidad',v:'Hasta 18 personas'},
+      {k:'Sala',v:'Piso radiante + luz regulable'},
+      {k:'Props',v:'Mat, bloques y cinta incluidos'}
+    ],
+    access:{tone:'reserva', txt:'Reserva en la app · según horario'},
+    pins:[
+      {x:'24%',y:'66%',t:'Props incluidos',c:''},
+      {x:'70%',y:'30%',t:'Luz regulable por sesión',c:''}
+    ]
+  },
+  {
+    id:'suite',
+    kicker:'Parada 06 · Suite Wellness',
+    title:'Sauna + Cold Plunge',
+    blurb:'Las dos salas están juntas, dentro de la misma suite privada. Entrás, hacés el contraste completo y salís. Se reserva por bloque.',
+    art:ART_SUITE,
+    photos:[stock('1554244933-d876deb6b2ff'), stock('1531112668038-2ba0f9e8be96')],
+    tabs:[
+      {
+        label:'Sauna', tone:'hot',
+        specs:[
+          {k:'Tipo',v:'Finlandesa seca'},
+          {k:'Temperatura',v:'85 – 90 °C'},
+          {k:'Humedad',v:'10 – 15 %'},
+          {k:'Capacidad',v:'Hasta 4 personas'},
+          {k:'Ronda sugerida',v:'12 min por ronda'}
+        ]
+      },
+      {
+        label:'Cold Plunge', tone:'cold',
+        specs:[
+          {k:'Temperatura',v:'8 – 12 °C'},
+          {k:'Filtrado',v:'UV + ozono, continuo'},
+          {k:'Profundidad',v:'1.10 m · inmersión completa'},
+          {k:'Capacidad',v:'Hasta 2 personas'},
+          {k:'Ronda sugerida',v:'2 min por ronda'}
+        ]
+      }
+    ],
+    note:'<b>Las dos salas comparten la misma suite privada.</b> Protocolo sugerido: 3 rondas de 12 min de calor + 2 min de frío. Bloque de 45 min para 1 a 4 personas.',
+    access:{tone:'reserva', txt:'Solo por reserva — se agenda con el centro'},
+    pins:[
+      {x:'9%', y:'46%',t:'85 – 90 °C · sauna',c:'warm'},
+      {x:'50%',y:'30%',t:'8 – 12 °C · cold plunge',c:'cold'},
+      {x:'14%',y:'62%',t:'Bloque de 45 min',c:''}
+    ]
+  }
+];
+
+var N = SCENES.length;
+
+/* ============================================================
+   4) CONSTRUCCIÓN DEL DOM
+   ============================================================ */
+
+var camera = document.getElementById('camera');
+var sceneEls = [];
+
+SCENES.forEach(function(sc, i){
+  var el = document.createElement('article');
+  el.className = 'scene';
+  el.style.setProperty('--i', i);
+  el.setAttribute('aria-label', sc.title);
+
+  var pins = (sc.pins||[]).map(function(p){
+    return '<div class="prop" style="left:'+p.x+';top:'+p.y+'">' +
+             '<div class="tagpin '+(p.c||'')+'"><b></b>'+p.t+'</div>' +
+           '</div>';
+  }).join('');
+
+  el.innerHTML =
+    '<div class="layer layer-photo" data-photo="'+i+'"></div>' +
+    '<div class="layer layer-art">'+sc.art+'</div>' +
+    '<div class="layer layer-fx"></div>' +
+    '<div class="scene-blur"></div>' +
+    '<div class="props">'+pins+'</div>';
+
+  camera.appendChild(el);
+  sceneEls.push(el);
+});
+
+/* carga de fotos con cadena de respaldo */
+if (USE_STOCK_PHOTOS){
+  SCENES.forEach(function(sc,i){
+    var slot = sceneEls[i].querySelector('.layer-photo');
+    var list = sc.photos || [];
+    (function tryNext(k){
+      if (k >= list.length) return;              // se queda la ilustración SVG
+      var img = new Image();
+      img.onload = function(){
+        slot.style.backgroundImage = 'url("'+list[k]+'")';
+        sceneEls[i].classList.add('has-photo');
+      };
+      img.onerror = function(){ tryNext(k+1); };
+      img.referrerPolicy = 'no-referrer';
+      img.src = list[k];
+    })(0);
+  });
+}
+
+/* ---------- panel ---------- */
+var card       = document.getElementById('panelCard');
+var counterNum = document.getElementById('counterNum');
+var progressBar= document.getElementById('progressBar');
+
+document.getElementById('counterTotal').textContent = '/ ' + pad(N);
+function pad(n){ return (n<10?'0':'') + n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function specsHTML(list){
+  return list.map(function(s){
+    return '<li><span class="k">'+esc(s.k)+'</span><span class="v">'+esc(s.v)+'</span></li>';
+  }).join('');
+}
+
+/* Un solo generador de ficha: lo usa el panel flotante del tour y también
+   las fichas fijas del modo "movimiento reducido". */
+function cardInner(sc){
+  var tabs = sc.tabs ? '<div class="tabs" role="tablist">' + sc.tabs.map(function(t,k){
+        return '<button class="tab" role="tab" type="button" data-tone="'+t.tone+'" ' +
+               'aria-selected="'+(k===0)+'" data-tab="'+k+'">'+esc(t.label)+'</button>';
+      }).join('') + '</div>' : '';
+  return '<div class="eyebrow">'+esc(sc.kicker)+'</div>' +
+         '<h3>'+esc(sc.title)+'</h3>' +
+         '<p class="blurb">'+esc(sc.blurb)+'</p>' +
+         tabs +
+         '<ul class="specs">'+specsHTML(sc.tabs ? sc.tabs[0].specs : sc.specs)+'</ul>' +
+         (sc.note ? '<div class="suite-note">'+sc.note+'</div>' : '') +
+         '<div class="access '+(sc.access.tone||'')+'">' +
+           '<span class="dot"></span><span>'+esc(sc.access.txt)+'</span></div>';
+}
+
+function renderPanel(i){
+  card.dataset.station = i;
+  card.innerHTML = cardInner(SCENES[i]);
+  counterNum.textContent = pad(i+1);
+}
+
+/* delegación: sirve para el panel del tour y para las fichas fijas */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-tab]');
+  if (!b) return;
+  var host = b.closest('.card');
+  var sc = SCENES[+host.dataset.station];
+  if (!sc || !sc.tabs) return;
+  var k = +b.dataset.tab;
+  Array.prototype.forEach.call(host.querySelectorAll('.tab'), function(t){
+    t.setAttribute('aria-selected', String(+t.dataset.tab === k));
+  });
+  host.querySelector('.specs').innerHTML = specsHTML(sc.tabs[k].specs);
+});
+
+/* ---------- minimapa / plano ---------- */
+var PLAN_W = 620, PLAN_H = 96;
+var nodes = SCENES.map(function(sc,i){
+  return { x: 34 + i * ((PLAN_W-68)/(N-1)), y: (i%2 ? 30 : 64), label: sc.title };
+});
+(function buildPlan(){
+  var route = 'M' + nodes.map(function(n){ return n.x+' '+n.y; }).join(' L');
+  var rooms = nodes.map(function(n){
+    return '<rect class="room" x="'+(n.x-26)+'" y="'+(n.y-17)+'" width="52" height="34" rx="7"/>';
+  }).join('');
+  var pts = nodes.map(function(n,i){
+    return '<circle class="node" data-go="'+i+'" cx="'+n.x+'" cy="'+n.y+'" r="6.5"/>' +
+           '<text class="label" data-go="'+i+'" x="'+n.x+'" y="'+(n.y + (i%2 ? -22 : 30))+'" text-anchor="middle">'+
+           shortLabel(SCENES[i]) + '</text>';
+  }).join('');
+  document.getElementById('plan').innerHTML =
+    '<svg viewBox="0 0 '+PLAN_W+' '+PLAN_H+'">' +
+      rooms +
+      '<path class="route" d="'+route+'"/>' +
+      pts +
+      '<circle class="walker-halo" id="walkerHalo" cx="'+nodes[0].x+'" cy="'+nodes[0].y+'" r="13"/>' +
+      '<circle class="walker" id="walker" cx="'+nodes[0].x+'" cy="'+nodes[0].y+'" r="5"/>' +
+    '</svg>';
+})();
+function shortLabel(sc){
+  return ({lobby:'Recepción', technogym:'Technogym', personal:'1:1',
+           pilates:'Pilates', yoga:'Yoga', suite:'Suite'})[sc.id] || sc.title;
+}
+var walker = document.getElementById('walker');
+var walkerHalo = document.getElementById('walkerHalo');
+var planNodes = document.querySelectorAll('#plan .node');
+var planLabels = document.querySelectorAll('#plan .label');
+
+document.getElementById('plan').addEventListener('click', function(e){
+  var t = e.target.closest('[data-go]');
+  if (t) goToStation(+t.dataset.go);
+});
+
+/* ============================================================
+   5) MOTOR DE SCROLL
+   ============================================================ */
+
+var tour  = document.getElementById('tour');
+var stage = document.getElementById('stage');
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var segs = [], TOTAL_W = 0;
+(function buildSegments(){
+  for (var i=0;i<N;i++){
+    segs.push({t:'d', i:i, w:DWELL_W});
+    if (i < N-1) segs.push({t:'t', i:i, w:TRAVEL_W});
+  }
+  TOTAL_W = segs.reduce(function(a,s){ return a + s.w; }, 0);
+  var acc = 0;
+  segs.forEach(function(s){ s.a = acc/TOTAL_W; acc += s.w; s.b = acc/TOTAL_W; });
+})();
+
+var tourTop = 0, tourRange = 1, vh = 0;
+function layout(){
+  vh = window.innerHeight;
+  var unit = vh < 700 ? 520 : (window.innerWidth < 900 ? 620 : 780);
+  var h = vh + TOTAL_W * unit;
+  if (!reduced) tour.style.height = h + 'px';
+  else tour.style.height = '';
+  var r = tour.getBoundingClientRect();
+  tourTop = r.top + window.pageYOffset;
+  tourRange = Math.max(1, tour.offsetHeight - vh);
+}
+
+function easeInOut(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
+function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+
+function posFromP(p){
+  for (var k=0;k<segs.length;k++){
+    var s = segs[k];
+    if (p <= s.b || k === segs.length-1){
+      if (s.t === 'd') return s.i;
+      var t = clamp((p - s.a) / (s.b - s.a), 0, 1);
+      return s.i + easeInOut(t);
+    }
+  }
+  return N-1;
+}
+function pOfStation(i){
+  for (var k=0;k<segs.length;k++){
+    if (segs[k].t === 'd' && segs[k].i === i) return (segs[k].a + segs[k].b) / 2;
+  }
+  return 0;
+}
+function segAt(p){
+  for (var k=0;k<segs.length;k++){
+    if (p <= segs[k].b || k === segs.length-1) return segs[k];
+  }
+  return segs[segs.length-1];
+}
+
+var currentStation = -1;
+var lastPos = -1;
+
+function frame(){
+  if (reduced){ requestAnimationFrame(frame); return; }
+
+  var p = clamp((window.pageYOffset - tourTop) / tourRange, 0, 1);
+  var pos = posFromP(p);
+
+  if (Math.abs(pos - lastPos) > 0.0004){
+    lastPos = pos;
+    camera.style.setProperty('--pos', pos.toFixed(4));
+
+    for (var i=0;i<N;i++){
+      var el = sceneEls[i];
+      var local = pos - i;
+      var d = Math.abs(local);
+      if (d > 1.6){ el.style.visibility = 'hidden'; continue; }
+      el.style.visibility = '';
+      el.style.setProperty('--local', local.toFixed(4));
+
+      var focus = clamp(1 - d * 1.9, 0, 1);
+      var soft  = focus * focus * (3 - 2*focus);            // smoothstep
+      el.style.setProperty('--blur', ((1 - soft) * 7.5).toFixed(2) + 'px');
+      el.style.setProperty('--dim',  ((1 - soft) * 0.44).toFixed(3));
+      el.style.setProperty('--z',    (1.10 - soft * 0.07).toFixed(4));
+      el.classList.toggle('is-active', focus > 0.62);
+    }
+
+    /* panel: sólo cambia de contenido cuando ya estamos "llegando" */
+    var near = Math.round(pos);
+    var arrived = Math.abs(pos - near) < 0.12;
+    if (arrived && near !== currentStation){
+      currentStation = near;
+      card.classList.remove('on');
+      /* reflow para reiniciar la animación de escaneo */
+      void card.offsetWidth;
+      renderPanel(currentStation);
+      card.classList.add('on');
+    } else if (!arrived && Math.abs(pos - Math.round(pos)) > 0.22){
+      card.classList.remove('on');
+    }
+
+    progressBar.parentElement.style.setProperty('--p', p.toFixed(4));
+
+    /* caminante en el plano */
+    var lo = Math.floor(clamp(pos,0,N-1)), hi = Math.min(lo+1, N-1);
+    var f = clamp(pos - lo, 0, 1);
+    var wx = nodes[lo].x + (nodes[hi].x - nodes[lo].x) * f;
+    var wy = nodes[lo].y + (nodes[hi].y - nodes[lo].y) * f;
+    walker.setAttribute('cx', wx); walker.setAttribute('cy', wy);
+    walkerHalo.setAttribute('cx', wx); walkerHalo.setAttribute('cy', wy);
+    for (var j=0;j<N;j++){
+      planNodes[j].classList.toggle('done', j <= pos + 0.15);
+      planLabels[j].classList.toggle('on', Math.abs(pos - j) < 0.5);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- navegación ---------- */
+var programmatic = false, progTimer = null;
+function goToStation(i){
+  i = clamp(i, 0, N-1);
+  var y = tourTop + pOfStation(i) * tourRange;
+  programmatic = true;
+  clearTimeout(progTimer);
+  progTimer = setTimeout(function(){ programmatic = false; }, 900);
+  window.scrollTo({ top: Math.round(y), behavior: 'smooth' });
+}
+
+/* "se acomoda" en la parada más cercana al soltar el scroll */
+var idleTimer = null;
+function onScroll(){
+  if (!SETTLE || reduced) return;
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(settle, 170);
+}
+function settle(){
+  if (programmatic) return;
+  var y = window.pageYOffset;
+  if (y < tourTop - vh*0.2 || y > tourTop + tourRange + vh*0.2) return;
+  var p = clamp((y - tourTop) / tourRange, 0, 1);
+  if (p <= 0.001 || p >= 0.999) return;
+  var s = segAt(p);
+  if (s.t !== 't') return;
+  var t = (p - s.a) / (s.b - s.a);
+  if (t < 0.4)      goToStation(s.i);
+  else if (t > 0.6) goToStation(s.i + 1);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+document.addEventListener('keydown', function(e){
+  var inTour = window.pageYOffset > tourTop - vh*0.5 &&
+               window.pageYOffset < tourTop + tourRange + vh*0.5;
+  if (!inTour || reduced) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); goToStation(currentStation+1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'PageUp'){   e.preventDefault(); goToStation(currentStation-1); }
+});
+
+/* ============================================================
+   6) REVEALS DEL FINAL + MODAL + VARIOS
+   ============================================================ */
+
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if (en.isIntersecting) en.target.classList.add('on'); });
+}, {threshold:.25});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+var overlay = document.getElementById('overlay');
+function openModal(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('[data-open-contact]').forEach(function(b){
+  b.addEventListener('click', openModal);
+});
+document.getElementById('mClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+document.getElementById('mSend').addEventListener('click', function(){
+  var name = (document.getElementById('fName').value || 'Hola').trim();
+  document.getElementById('mNote').innerHTML =
+    '<b style="color:#f5f2ec">Gracias, ' + name.replace(/[<>]/g,'') + '.</b> ' +
+    'En la versión real, Personal Fit recibe esta solicitud al instante por WhatsApp ' +
+    'y te confirma horario y disponibilidad. (Demo — no se envió nada.)';
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- arranque ---------- */
+layout();
+renderPanel(0);
+currentStation = -1;   /* deja que el primer frame "llegue" a la parada 01 y anime la ficha */
+window.addEventListener('resize', function(){ layout(); lastPos = -1; });
+window.addEventListener('load', function(){ layout(); lastPos = -1; });
+requestAnimationFrame(frame);
+
+/* Movimiento reducido: sin cámara ni pausas. Cada sala queda apilada y con su
+   propia ficha fija, para que ninguna especificación se pierda. */
+if (reduced){
+  sceneEls.forEach(function(el, i){
+    el.classList.add('is-active');
+    var wrap = document.createElement('div');
+    wrap.className = 'panel';
+    wrap.innerHTML = '<div class="card on" data-station="'+i+'">'+cardInner(SCENES[i])+'</div>';
+    el.appendChild(wrap);
+  });
+}
+
+})();
+</script>
+</body>
+</html>
